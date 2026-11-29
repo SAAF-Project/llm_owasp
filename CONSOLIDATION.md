@@ -38,3 +38,31 @@ are resolved, callers are updated, and the successor's exact reviewed revision h
 passing evidence. A link to an open replacement PR is not an accepted migration.
 The original fixed 2026 dashboard cohort must remain fixed after any future archive.
 No model/provider assessment or production assurance follows from this comparison.
+
+## 29 November integration follow-up
+
+The original PR #1 commit `ef51227c0fa36c3d1eb7a1da6ebc68fec4dd3430` is a real
+ancestor of this integration branch, including its original report and authors.
+It was not merged alone because its `--control` path accepted partial IDs
+(LLM0/LLM1) and its single-control dry run still printed all ten controls. The
+follow-up rejects partial IDs, scopes the preview, labels it synthetic with
+nonzero CLI exit, and preserves existing output files. Seven targeted tests
+exercise these outcomes without an SDK or provider call. The original default
+model stays `claude-sonnet-4-20250514`; PR #1's proposed default change is deferred
+to explicit caller selection and provider validation.
+
+The maintained assessment revision `0be957ba18b1d0f69056c8fcc684fceb6b385036`
+adds tested report-string and Claude wrapper adapters, stdin/description inputs,
+explicit model propagation and exact custom definition loading to the existing
+checker. Its 101 synthetic tests and installed-wheel checks are independent of
+this legacy suite. Both packages need separate environments; the maintained
+package is 0.2.0 and its canonical Markdown/NOT_ASSESSED contract differs from
+legacy report formatting. Callers and rights still need acceptance before
+retirement; the source code and history remain available here.
+
+Tracked Python bytecode has been removed from the candidate tree and ignored;
+all original source and Git history remain. Revert the integration merge with
+`git revert -m 1 <merge-commit>` after checking later callers. The pre-change
+bundle includes both repository branches and the original PR #1 objects and
+was restored and integrity-checked privately. Do not close source PR #1 before
+its ancestry and the default branch have been verified after integration.

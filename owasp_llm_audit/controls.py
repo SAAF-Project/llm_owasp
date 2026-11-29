@@ -32,11 +32,11 @@ def load_controls(docs_dir: Path | None = None, control_id: str | None = None) -
     sections = []
 
     files = CONTROL_FILES
-    if control_id:
+    if control_id is not None:
+        if not isinstance(control_id, str) or control_id.upper() not in {x["id"] for x in load_control_ids()}:
+            raise ValueError("Unknown control ID. Valid IDs: LLM01–LLM10")
         prefix = control_id.upper()
-        files = [f for f in CONTROL_FILES if f.startswith(prefix)]
-        if not files:
-            raise ValueError(f"Unknown control ID: {control_id}. Valid IDs: LLM01–LLM10")
+        files = [f for f in CONTROL_FILES if f.split("_", 1)[0] == prefix]
 
     for filename in files:
         filepath = docs_dir / filename

@@ -2,4 +2,4 @@
 
 from owasp_llm_audit.cli import main
 
-main()
+raise SystemExit(main())

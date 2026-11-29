@@ -32,6 +32,8 @@ def main():
     parser.add_argument(
         "--control",
         metavar="ID",
+        type=str.upper,
+        choices=[f"LLM{i:02d}" for i in range(1, 11)],
         help="Assess only one control, e.g. --control LLM01",
     )
 
@@ -52,7 +54,8 @@ def main():
 
     if not args.output:
         print(report)
+    return 3 if args.dry_run else 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
