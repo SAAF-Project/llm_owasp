@@ -1,0 +1,26 @@
+# Legacy descriptive proposal; mandates below are not implemented enforcement.
+name: Legacy OWASP LLM Audit Prototype
+repo: SAAF-Project/llm_owasp
+island: governance
+maturity: building
+confirmed: false
+category: Source review
+language: Python
+description: Historical model-assisted source-review prototype pending consolidation; incomplete-input and approval boundaries remain unverified and successor tests do not validate this implementation.
+tags: [owasp, legacy-prototype, consolidation-pending]
+depends_on: []
+mandate:
+  purpose: Describe the legacy source-review workflow and preserve its unique entry points during reviewed consolidation; this metadata grants no execution authority.
+  allowed_tools: [read_operator_selected_synthetic_sources, load_local_control_documents, prepare_draft_markdown_report]
+  forbidden_actions:
+    - action: change_own_config
+      rationale: Model, dependencies, prompts and migration choices need separate review.
+    - action: treat_legacy_sample_or_missing_evidence_as_assessment
+      rationale: The hardcoded dry run and loose input/response handling do not establish an assessment.
+    - action: disclose_private_material_without_authorization
+      rationale: Runtime does not enforce a sandbox, redaction or provider processing agreement.
+    - action: retire_unique_entry_points_without_migration_review
+      rationale: Original author work and open PR1 remain preserved pending compatibility and rights decisions.
+  trusted_inputs: [reviewed_tool_revision, explicitly_approved_synthetic_material]
+  human_approval_required_for: [provider processing scope and budget, real source material, accepting findings, migration and retirement, rights and ownership]
+  evidence_policy: Source comparison is not runtime testing. Missing evaluations remain not assessed; preserve exact tool and target revisions for any future validation.

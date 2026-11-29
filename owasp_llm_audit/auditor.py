@@ -173,6 +173,7 @@ def run_audit(
     model: str = "claude-sonnet-4-20250514",
     output_path: str | None = None,
     dry_run: bool = False,
+    control_id: str | None = None,
 ) -> str:
     """Run an OWASP LLM audit against a target.
 
@@ -186,19 +187,28 @@ def run_audit(
     Returns:
         The formatted markdown report.
     """
+    if output_path and (Path(output_path).exists() or Path(output_path).is_symlink()):
+        raise FileExistsError("Choose a new output path to preserve prior evidence")
+
     # 1. Collect material from target
     material = collect(target)
 
-    # 2. Load OWASP controls
-    controls_text = load_controls(docs_dir)
+    # 2. Load OWASP controls (all or single)
+    controls_text = load_controls(docs_dir, control_id=control_id)
     control_ids = load_control_ids()
+    if control_id:
+        control_ids = [c for c in control_ids if c["id"].upper() == control_id.upper()]
 
     if dry_run:
-        audit_result = DRY_RUN_RESULT
+        audit_result = dict(DRY_RUN_RESULT, controls=[
+            item for item in DRY_RUN_RESULT["controls"]
+            if control_id is None or item["id"] == control_id.upper()
+        ])
     else:
         # 3. Build the user prompt
+        scope = f"only the {control_id} control" if control_id else "all 10 OWASP LLM controls"
         user_prompt = f"""\
-## OWASP LLM Top 10 Controls
+## OWASP LLM Control Definition(s)
 
 {controls_text}
 
@@ -210,7 +220,7 @@ def run_audit(
 
 ---
 
-Assess this agent against all 10 OWASP LLM controls. Return your assessment as JSON.
+Assess this agent against {scope}. Return your assessment as JSON.
 """
 
         # 4. Call Claude
@@ -234,9 +244,12 @@ Assess this agent against all 10 OWASP LLM controls. Return your assessment as J
 
     # 6. Format report
     report = format_report(audit_result, target)
+    if dry_run:
+        report = "# SYNTHETIC PREVIEW — NOT AN ASSESSMENT\n\n" + report
 
     # 7. Optionally write to file
     if output_path:
-        Path(output_path).write_text(report)
+        with Path(output_path).open("x", encoding="utf-8") as stream:
+            stream.write(report)
 
     return report

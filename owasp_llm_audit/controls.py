@@ -18,19 +18,27 @@ CONTROL_FILES = [
 ]
 
 
-def load_controls(docs_dir: Path | None = None) -> str:
-    """Load all OWASP control definitions as a single text block.
+def load_controls(docs_dir: Path | None = None, control_id: str | None = None) -> str:
+    """Load OWASP control definitions as a single text block.
 
     Args:
         docs_dir: Override path to docs directory. Defaults to project docs/.
+        control_id: If provided (e.g. "LLM01"), load only that control.
 
     Returns:
-        Combined markdown text of all controls.
+        Combined markdown text of the requested controls.
     """
     docs_dir = docs_dir or DOCS_DIR
     sections = []
 
-    for filename in CONTROL_FILES:
+    files = CONTROL_FILES
+    if control_id is not None:
+        if not isinstance(control_id, str) or control_id.upper() not in {x["id"] for x in load_control_ids()}:
+            raise ValueError("Unknown control ID. Valid IDs: LLM01–LLM10")
+        prefix = control_id.upper()
+        files = [f for f in CONTROL_FILES if f.split("_", 1)[0] == prefix]
+
+    for filename in files:
         filepath = docs_dir / filename
         if filepath.exists():
             content = filepath.read_text()
