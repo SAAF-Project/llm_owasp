@@ -29,6 +29,11 @@ def main():
         action="store_true",
         help="Generate a sample report without calling the API",
     )
+    parser.add_argument(
+        "--control",
+        metavar="ID",
+        help="Assess only one control, e.g. --control LLM01",
+    )
 
     args = parser.parse_args()
 
@@ -37,7 +42,13 @@ def main():
     if target == "-":
         target = sys.stdin.read()
 
-    report = run_audit(target, model=args.model, output_path=args.output, dry_run=args.dry_run)
+    report = run_audit(
+        target,
+        model=args.model,
+        output_path=args.output,
+        dry_run=args.dry_run,
+        control_id=args.control,
+    )
 
     if not args.output:
         print(report)
