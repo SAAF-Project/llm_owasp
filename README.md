@@ -54,7 +54,7 @@ with `python -m unittest discover -s tests -v`; PR CI runs it on Python 3.11/3.1
 with pinned Actions and read-only permissions. Passing it does not make this
 legacy runtime pilot-ready or close the input/model/approval gaps above.
 
-Ellert van der Vecht's original commits and Frank's open [PR #1](https://github.com/SAAF-Project/llm_owasp/pull/1)
+Ellert van der Vecht's original commits and Frank's original [PR #1](https://github.com/SAAF-Project/llm_owasp/pull/1)
 are preserved in this integration branch through the original commit
 `ef51227c0fa36c3d1eb7a1da6ebc68fec4dd3430`. Source PR #1 is not closed before
 its descendant is integrated and verified. No license text or accepted current maintainer was found in this
