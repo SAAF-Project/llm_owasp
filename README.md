@@ -57,7 +57,7 @@ legacy runtime pilot-ready or close the input/model/approval gaps above.
 Ellert van der Vecht's original commits and Frank's original [PR #1](https://github.com/SAAF-Project/llm_owasp/pull/1)
 are preserved in this integration branch through the original commit
 `ef51227c0fa36c3d1eb7a1da6ebc68fec4dd3430`. Source PR #1 is not closed before
-its descendant is integrated and verified. The [MIT licence](LICENSE) covers Mathijs Schouten’s own contributions. Other authors retain their rights.
+its descendant is integrated and verified. SAAF uses the [MIT licence](LICENSE) for its original work. See [coverage and exceptions](NOTICE.md) for the contributions covered here. Other authors retain their rights.
 Migration and current maintenance ownership remain open.
 The organization security policy is inherited. Do not publish private findings or
 real audit inputs in public repository discussions.
