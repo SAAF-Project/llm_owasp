@@ -57,8 +57,8 @@ legacy runtime pilot-ready or close the input/model/approval gaps above.
 Ellert van der Vecht's original commits and Frank's original [PR #1](https://github.com/SAAF-Project/llm_owasp/pull/1)
 are preserved in this integration branch through the original commit
 `ef51227c0fa36c3d1eb7a1da6ebc68fec4dd3430`. Source PR #1 is not closed before
-its descendant is integrated and verified. No license text or accepted current maintainer was found in this
-revision. Code/document migration, reuse rights and current ownership remain open.
+its descendant is integrated and verified. The [MIT licence](LICENSE) covers Mathijs Schouten’s own contributions. Other authors retain their rights.
+Migration and current maintenance ownership remain open.
 The organization security policy is inherited. Do not publish private findings or
 real audit inputs in public repository discussions.
 
@@ -124,4 +124,4 @@ implementations. This follow-up was prepared without prior individual
 coordination and preserves the original source PR's commits, report and authors.
 The necessary exception to merging PR #1 first is recorded in `CONSOLIDATION.md`: its
 control-prefix selection and single-control preview needed corrections together.
-No licence, owner acceptance or provider entitlement is inferred.
+The consolidation does not change licence terms, ownership or provider entitlements.
